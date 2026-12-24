@@ -1,0 +1,10 @@
+nom: Braises
+fond: #1a0f0b
+panneau: #291812
+choisi: #56301e
+bord: #85543a
+clair: #f8e8da
+doux: #c9a48f
+accent: #ff9a4a
+bien: #b3d47a
+alerte: #ff8f7c

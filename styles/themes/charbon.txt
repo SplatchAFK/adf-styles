@@ -1,0 +1,10 @@
+nom: Charbon
+fond: #141416
+panneau: #1f1f23
+choisi: #3b3b43
+bord: #63636e
+clair: #ededf0
+doux: #a9a9b4
+accent: #f0f0f4
+bien: #8fd49a
+alerte: #ff9a86

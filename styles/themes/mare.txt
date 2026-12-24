@@ -1,0 +1,10 @@
+nom: La mare aux canards
+fond: #0f2226
+panneau: #163036
+choisi: #24555a
+bord: #4a7f80
+clair: #f2f0dc
+doux: #a3c4bd
+accent: #f7c832
+bien: #8fd694
+alerte: #f79a7a

@@ -1,0 +1,10 @@
+nom: Lagune
+fond: #081c2c
+panneau: #0e2a3f
+choisi: #1c4e6c
+bord: #3f7898
+clair: #e4f4f8
+doux: #94bccd
+accent: #5fe0d0
+bien: #8fe09a
+alerte: #ff9a86

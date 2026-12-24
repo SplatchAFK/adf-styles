@@ -1,0 +1,10 @@
+nom: Néon
+fond: #0d0718
+panneau: #180d2a
+choisi: #3d1a66
+bord: #7440b0
+clair: #f4eaff
+doux: #b8a0d8
+accent: #ff5fc4
+bien: #5cf0b4
+alerte: #ffa04d

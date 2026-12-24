@@ -1,0 +1,6 @@
+id: styles
+genre: style
+nom: L'atelier des styles
+description: Change tout : la planète, les couleurs, l'écriture, les boutons, le fond, avec tes propres images.
+version: 0.1.0
+base: 0.1.0

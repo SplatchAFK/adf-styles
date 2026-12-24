@@ -1,0 +1,10 @@
+nom: Papier
+fond: #f6efdf
+panneau: #fffaf0
+choisi: #ead9b4
+bord: #a8916a
+clair: #2c2118
+doux: #6a5743
+accent: #8f3b12
+bien: #2f6b2c
+alerte: #a82a1c

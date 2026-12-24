@@ -1,0 +1,10 @@
+nom: Cerise
+fond: #200c14
+panneau: #30121d
+choisi: #5a1f34
+bord: #8e4660
+clair: #fbe9ec
+doux: #d0a0ac
+accent: #ff8fa8
+bien: #a5d88c
+alerte: #ffb06a

@@ -1,0 +1,7 @@
+nom: La boule à facettes
+motif: damier
+peau: #cfd9ea
+peau: #7d6bd0
+geste: tourne
+boule: 0 1.18 0 0.03 0.3 0.03 0 #8c93a5
+boule: 0 1.02 0 0.14 0.08 0.14 0 #8c93a5

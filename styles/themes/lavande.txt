@@ -1,0 +1,10 @@
+nom: Lavande
+fond: #1a1730
+panneau: #252042
+choisi: #443a78
+bord: #6f63a8
+clair: #efeafc
+doux: #b5abd8
+accent: #c6a8ff
+bien: #96dcae
+alerte: #ff9f93

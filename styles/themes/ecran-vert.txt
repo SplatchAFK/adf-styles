@@ -1,0 +1,10 @@
+nom: Vieil écran vert
+fond: #04120a
+panneau: #082014
+choisi: #0f4426
+bord: #2c7a4a
+clair: #c6ffd8
+doux: #7fc79a
+accent: #5dff9a
+bien: #a8ff8a
+alerte: #ffcf5c

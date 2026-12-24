@@ -1,0 +1,10 @@
+nom: Contraste fort
+fond: #000000
+panneau: #0c0c0c
+choisi: #2c2c5a
+bord: #ffffff
+clair: #ffffff
+doux: #dcdcdc
+accent: #ffe94a
+bien: #7dff8a
+alerte: #ff9f8a

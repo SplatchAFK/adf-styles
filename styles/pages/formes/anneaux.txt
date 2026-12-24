@@ -1,0 +1,7 @@
+nom: La planète aux anneaux
+motif: rayures
+peau: #e2b676
+peau: #d9a662
+geste: tourne
+boule: 1.55 0.5 -0.7 0.12 0.12 0.12 0 #cfc6d8
+anneau: 1.35 2.15 #e8cf9c

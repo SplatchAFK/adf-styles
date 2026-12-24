@@ -1,0 +1,10 @@
+nom: Menthe claire
+fond: #e9f5ef
+panneau: #f7fdfa
+choisi: #bfe3d2
+bord: #74a893
+clair: #14302a
+doux: #45665c
+accent: #0b6b57
+bien: #226b2c
+alerte: #a8321f

@@ -1,0 +1,10 @@
+nom: Dragée
+fond: #fdeef3
+panneau: #fffafc
+choisi: #f6cfdd
+bord: #bd8a9f
+clair: #3a1828
+doux: #7a4a60
+accent: #a3245c
+bien: #2c6b35
+alerte: #a8321f

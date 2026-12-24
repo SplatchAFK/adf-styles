@@ -1,0 +1,14 @@
+nom: Le cyclope
+motif: taches
+peau: #8e5bc4
+peau: #7443a8
+geste: balance
+boule: 0 0.16 0.84 0.42 0.42 0.26 0 #fdfaf0
+boule: 0 0.16 1.06 0.22 0.22 0.08 0 #37b98a
+boule: 0 0.16 1.12 0.11 0.13 0.05 0 #140d1c
+boule: -0.07 0.25 1.16 0.045 0.045 0.03 0 #ffffff
+boule: 0.5 0.98 0 0.1 0.32 0.1 -0.45 #f3dca2
+boule: -0.5 0.98 0 0.1 0.32 0.1 0.45 #f3dca2
+boule: 0 -0.5 0.84 0.36 0.06 0.08 0 #3a1c58
+boule: 0.16 -0.47 0.9 0.045 0.08 0.04 0 #fdfaf0
+boule: -0.16 -0.47 0.9 0.045 0.08 0.04 0 #fdfaf0

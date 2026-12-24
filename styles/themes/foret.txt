@@ -1,0 +1,10 @@
+nom: Forêt profonde
+fond: #101a12
+panneau: #17261a
+choisi: #2c4a30
+bord: #54735a
+clair: #e8f0dc
+doux: #a3b89f
+accent: #c5dd6e
+bien: #7fd08c
+alerte: #f0956e

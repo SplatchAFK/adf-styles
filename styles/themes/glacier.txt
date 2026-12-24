@@ -1,0 +1,10 @@
+nom: Glacier
+fond: #10192a
+panneau: #18253c
+choisi: #2f4a74
+bord: #587aa8
+clair: #eef5fd
+doux: #a5bbd6
+accent: #8fd0ff
+bien: #94dfb8
+alerte: #ffa38f
