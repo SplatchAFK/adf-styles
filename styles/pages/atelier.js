@@ -258,12 +258,19 @@ export function atelier(racine, [voulu] = []) {
 		depeche({ genre: "bien", texte: t("Ton style est enregistré dans « mon-style.json ».") });
 	}
 
+	async function pareille(id, f) {
+		if (!formes.some((x) => x.id === id && x.mienne)) return false;
+		const x = await charger(id), i = x?.dessin && await image(id);
+		return i ? i.src === f.image && x.image === f.mode : !!x && !x.image && ecrire(x) === f.recette;
+	}
+
 	async function importer(fichier) {
 		try {
 			const tout = JSON.parse(await fichier.text()), noms = new Map();
 			if (tout.atlas !== 1 || !tout.style || !tout.theme) throw new Error("style");
 			for (const f of (tout.formes || []).slice(0, 8)) {
 				let id = nommer(String(f.id)), n = 2;
+				if (await pareille(id, f)) { noms.set(f.id, id); continue; }
 				while (formes.some((x) => x.id === id)) id = nommer(String(f.id)) + "-" + n++;
 				if (/^data:image\/(png|jpeg|webp|gif);base64,/.test(f.image)) {
 					const i = new Image();

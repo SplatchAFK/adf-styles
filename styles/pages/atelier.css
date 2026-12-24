@@ -36,7 +36,7 @@ p.titre-mien { font: 700 clamp(2.6rem, 6vw, 5rem)/1.05 var(--titre); color: var(
 .atelier-menu button { display: flex; align-items: center; gap: .8em; min-height: 42px; padding: 4px 12px; font: 600 .88rem/1.2 var(--titre); color: var(--doux); text-align: left; background: var(--plaque); border-radius: var(--arrondi, 0); }
 .atelier-menu button:hover { color: var(--clair); }
 .atelier-menu [aria-current] { color: var(--sur, #1b1106); background: var(--accent); }
-.atelier-corps { overflow: auto; display: grid; align-content: start; gap: 24px; padding: 20px 22px 30px; overscroll-behavior: contain; margin: 3px; }
+.atelier-corps { position: relative; overflow: auto; display: grid; align-content: start; gap: 24px; padding: 20px 22px 30px; overscroll-behavior: contain; margin: 3px; }
 .atelier-corps h3 { margin-bottom: 9px; font: 700 .96rem/1.3 var(--titre); }
 .atelier-corps h2 { font-size: 1.15rem; }
 .formes { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
