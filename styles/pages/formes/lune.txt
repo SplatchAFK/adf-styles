@@ -1,9 +1,0 @@
-nom: La Lune
-motif: taches
-peau: #c9c5cf
-peau: #a49fae
-geste: tourne
-boule: -0.3 0.35 0.86 0.2 0.2 0.06 0 #8f8a9b
-boule: 0.41 -0.2 0.86 0.26 0.24 0.06 0 #958fa1
-boule: -0.35 -0.5 0.77 0.15 0.14 0.05 0 #8f8a9b
-boule: 0.3 0.62 0.7 0.11 0.1 0.05 0 #8f8a9b

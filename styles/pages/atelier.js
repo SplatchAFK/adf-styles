@@ -3,8 +3,7 @@ import { etat, api, agir, relire } from "/donnees.js";
 import { monde } from "/monde.js";
 import { depeche } from "/panneaux.js";
 import { maintenir } from "/effets.js";
-import { analyser, charger, ecrire, versMonde, vignette, image, lireFichier, garderImage, poserMode, nommer, oublier } from "./formes.js";
-import { PIECES, ANNEAUX, DEPART, assembler, tropPlein } from "./pieces.js";
+import { analyser, charger, ecrire, vignette, image, lireFichier, garderImage, poserMode, nommer, oublier } from "./formes.js";
 import { AMBIANCES } from "./ambiances.js";
 
 const ONGLETS = [["styles", "coeur", "Styles"], ["planete", "planete", "Planète"], ["couleurs", "plume", "Couleurs"], ["fond", "etoile", "Fond"], ["ecriture", "lettre", "Écriture"], ["boutons", "clavier", "Boutons"], ["images", "dossier", "Mes images"], ["partager", "sortie", "Partager"]];
@@ -24,7 +23,7 @@ const lum = (c) => { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 
 const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 
 export function atelier(racine, [voulu] = []) {
-	let ici = ONGLETS.some(([o]) => o === voulu) ? voulu : garde.lire("atelier", "styles"), formes = [], dossier = "", kit = null, tour = 0, nuances = null;
+	let ici = ONGLETS.some(([o]) => o === voulu) ? voulu : garde.lire("atelier", "styles"), formes = [], dossier = "", tour = 0, nuances = null;
 	const menu = h("nav.atelier-menu", { "aria-label": t("L'atelier des styles") }), corps = h("section.plaque.atelier-corps", { tabindex: -1 });
 	racine.append(menu, corps);
 	actif = true;
@@ -106,23 +105,21 @@ export function atelier(racine, [voulu] = []) {
 
 	const VUES = {
 		styles: () => [h(".ambiances", null, AMBIANCES.map(([id, nom, theme, style]) => {
-			const c = etat.themes.find((x) => x.id === theme) || etat.palette[0], f = formes.find((x) => x.id === style.astre);
-			const choisi = etat.reglages.couleurs === theme && lire("astre") === (style.astre || "") && lire("police") === (style.police || "");
+			const c = etat.themes.find((x) => x.id === theme) || etat.palette[0];
+			const choisi = etat.reglages.couleurs === theme && lire("police") === (style.police || "");
 			return h("button.ambiance", { type: "button", "aria-pressed": choisi, "--f": c.fond, "--p": c.panneau, "--a": c.accent, "--t": c.clair, onclick: async () => {
 				await api("reglage", { cle: "accent", valeur: "theme" });
 				await api("reglage", { cle: "couleurs", valeur: theme });
 				await poser(style, true);
 				peindre();
-			} }, f ? visuel(f, 84) : h("span.vignette", null, h("i.globe")), h("span", null, h("b", null, t(nom)), h("small", null, c.nom)));
+			} }, h("span.vignette", null, h("i.globe")), h("span", null, h("b", null, t(nom)), h("small", null, c.nom)));
 		}))],
 
-		planete: () => kit ? creation() : [
+		planete: () => [
 			h(".formes", null,
-				h(".forme", { "data-oui": !lire("astre") || null }, h("button", { type: "button", "aria-pressed": !lire("astre"), onclick: () => poser({ astre: "" }).then(peindre) }, h("span.vignette", null, h("i.globe")), h("span", null, t("Une planète")))),
+				h(".forme", { "data-oui": !lire("astre") || null }, h("button", { type: "button", "aria-pressed": !lire("astre"), onclick: () => poser({ astre: "" }).then(peindre) }, h("span.vignette", null, h("i.globe")), h("span", null, t("La planète")))),
 				formes.map((f) => carte(f, lire("astre") === f.id, () => poser({ astre: f.id }).then(peindre), f.mienne ? jeter(f) : null))),
-			h(".duo", null,
-				h("button.depot", { type: "button", onclick: async () => { const f = formes.find((x) => x.id === lire("astre") && x.mienne), x = f && await charger(f.id); kit = structuredClone(x?.kit ? { ...x.kit, id: f.id, nom: f.nom } : DEPART); peindre(); } }, icone("plume"), h("span", null, h("b", null, t("Créer une tête")), h("small", null, t("Yeux, oreilles, chapeau, couleurs.")))),
-				depot(t("Mettre une image"), (id) => poser({ astre: id }))),
+			depot(t("Mettre ton image à la place"), (id) => poser({ astre: id })),
 			modeImage(),
 			lire("astre") ? choixStyle(t("Le mouvement"), "geste", [["", t("Celui prévu")], ["balance", t("Se balance")], ["tourne", t("Fait le tour")]]) : choixReglage(t("Le type de planète"), "planete", [["terre", t("Terre")], ["ambre", t("Ambre")], ["glace", t("Glace")], ["braise", t("Braise")], ["violette", t("Violette")]]),
 			choixReglage(t("La vitesse"), "vitesse", [["normale", t("Normale")], ["rapide", t("Rapide")], ["arretee", t("Arrêtée")], ["lente", t("Lente")]])],
@@ -182,43 +179,6 @@ export function atelier(racine, [voulu] = []) {
 		const boite = h("div");
 		charger(f.id).then((x) => { mode = x?.image || "place"; vider(boite, choix(t("Ton image"), [["place", t("À la place de la planète")], ["autour", t("Collée sur la planète")]], () => mode, async (v) => { if (await poserMode(f.id, f.nom, v)) { mode = v; await relire(); } })); });
 		return boite;
-	}
-
-	function essayer() { monde.vetir(versMonde(assembler(kit))); }
-
-	function creation() {
-		const couleur = (valeur, nom, faire) => h("input.pot", { type: "color", value: valeur, "aria-label": nom, "data-bulle": nom, oninput: (e) => { faire(e.target.value); essayer(); } });
-		const rangee = (titre, valeurs, actuel, faire, ...pots) => h(".piece", null, h("h3", null, titre), h("div", null, h(".pots", null, pots), choix("", valeurs, actuel, (v) => { faire(v); essayer(); })));
-		const nom = h("input.champ-nom", { type: "text", maxlength: 32, value: kit.nom || "", placeholder: t("Son nom"), "aria-label": t("Son nom"), autocomplete: "off", spellcheck: "false" });
-		const alerte = h("p.note", { role: "status" });
-		essayer();
-		return [
-			h(".creation-tete", null, h("h2", null, t("Créer une tête")), h("button.touche.fine", { type: "button", onclick: () => {
-				const hasard = (l) => l[Math.floor(Math.random() * l.length)], teinte = () => "#" + [0, 0, 0].map(() => (70 + Math.floor(Math.random() * 180)).toString(16).padStart(2, "0")).join("");
-				const garder = { id: kit.id, nom: kit.nom };
-				do { kit = { ...garder, motif: hasard(["uni", "uni", "taches", "rayures", "damier"]), peau: teinte(), autre: teinte(), balance: true, anneau: [hasard(["aucun", "aucun", "aucun", "fin", "large"]), teinte()], ...Object.fromEntries(Object.entries(PIECES).map(([p, x]) => [p, [hasard(p === "yeux" ? Object.keys(x.formes).slice(1) : Object.keys(x.formes)), teinte()]])) }; } while (tropPlein(kit));
-				peindre();
-			} }, icone("hasard"), t("Au hasard"))),
-			rangee(t("La peau"), [["uni", t("Unie")], ["taches", t("Taches")], ["rayures", t("Rayures")], ["damier", t("Damier")]], () => kit.motif, (v) => { kit.motif = v; }, couleur(kit.peau, t("Couleur"), (v) => { kit.peau = v; }), couleur(kit.autre, t("Deuxième couleur"), (v) => { kit.autre = v; })),
-			...Object.entries(PIECES).map(([p, x]) => rangee(t(x.nom), Object.entries(x.formes).map(([v, [n]]) => [v, t(n)]), () => kit[p][0], (v) => { kit[p] = [v, kit[p][1]]; }, couleur(kit[p][1], t("Couleur"), (v) => { kit[p] = [kit[p][0], v]; }))),
-			rangee(t("L'anneau"), Object.entries(ANNEAUX).map(([v, [n]]) => [v, t(n)]), () => kit.anneau[0], (v) => { kit.anneau = [v, kit.anneau[1]]; }, couleur(kit.anneau[1], t("Couleur"), (v) => { kit.anneau = [kit.anneau[0], v]; })),
-			h(".garder", null, nom, h("button.touche.or", { type: "button", onclick: async () => {
-				if (tropPlein(kit)) { alerte.textContent = t("Il y a trop de morceaux. Enlève un élément."); return; }
-				const titre = nom.value.trim() || t("Ma création"), { id: ancien, nom: _, ...pur } = kit;
-				let id = ancien || nommer(titre), n = 2;
-				while (!ancien && formes.some((f) => f.id === id)) id = nommer(titre) + "-" + n++;
-				const r = await api("forme", { id, texte: ecrire(assembler(pur, titre)) });
-				if (!r.bien) { alerte.textContent = t("Je n'ai pas pu l'enregistrer."); return; }
-				kit = null;
-				await lister();
-				await poser({ astre: id });
-				peindre();
-			} }, icone("coche"), t("Garder")), h("button.touche", { type: "button", onclick: () => { kit = null; remettre(); peindre(); } }, t("Annuler"))), alerte];
-	}
-
-	async function remettre() {
-		const f = lire("astre") ? await charger(lire("astre")).catch(() => null) : null;
-		monde.vetir(f ? versMonde(f, lire("geste")) : {});
 	}
 
 	function melanger() {
@@ -303,8 +263,6 @@ export function atelier(racine, [voulu] = []) {
 
 	function montrer(id) {
 		if (!ONGLETS.some(([o]) => o === id)) return;
-		if (kit && id !== ici) remettre();
-		kit = null;
 		if (nuances) { nuances = null; NUANCES.forEach(([c]) => document.documentElement.style.setProperty("--" + c, etat.palette[0][c])); }
 		ici = id;
 		garde.ecrire("atelier", id);
@@ -321,5 +279,5 @@ export function atelier(racine, [voulu] = []) {
 		montrer(ONGLETS[borne(k + s, 0, ONGLETS.length - 1)][0]);
 	});
 	lister().then(() => { tour++; peindre(); });
-	return { montrer, maj() {}, fermer() { actif = false; document.body.classList.remove("planete-active"); if (kit) remettre(); } };
+	return { montrer, maj() {}, fermer() { actif = false; document.body.classList.remove("planete-active"); } };
 }
