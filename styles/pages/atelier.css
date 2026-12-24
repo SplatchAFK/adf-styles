@@ -28,7 +28,7 @@ html[data-taille="tres-grand"] { font-size: 20px; }
 .titre-mien { width: 100%; max-height: 250px; object-fit: contain; object-position: left; }
 p.titre-mien { font: 700 clamp(2.6rem, 6vw, 5rem)/1.05 var(--titre); color: var(--accent); overflow-wrap: anywhere; text-shadow: 0 6px 0 var(--ombre); }
 
-.atelier { --cote: min(720px, 56vw); height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / 178px minmax(0, 1fr); gap: 12px 18px; width: var(--cote); margin-left: var(--marge); padding: 4px 0 22px; }
+.atelier { --cote: min(720px, 56vw); height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / 178px minmax(0, 1fr); gap: 12px 18px; width: var(--cote); margin-left: var(--marge); padding: 4px 0 22px; overflow: hidden; }
 .atelier > header { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
 .atelier h1 { font-size: 1.8rem; }
 .atelier > header p { font: 600 .82rem/1.3 var(--titre); color: var(--doux); }
